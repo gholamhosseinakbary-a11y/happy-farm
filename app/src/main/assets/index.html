@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>مزرعه شادی</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== منوی اصلی ===== -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-wrap">
+      <img class="menu-title-img" src="img/title.png" alt="">
+      <div class="menu-logo-row">
+        <img class="menu-logo" src="img/icon.png" alt="">
+        <div class="menu-title-block">
+          <h1 class="menu-title">مزرعه شادی</h1>
+          <div class="menu-sub">بازی‌های مزرعه‌ی ایرانی برای کودکان</div>
+        </div>
+      </div>
+      <button id="btn-play" class="btn btn-big btn-play">بزن بریم!</button>
+      <div class="menu-footer">چهار فصل ایرانی • نوروز، گندم‌چینی، انار و شب یلدا</div>
+      <button id="btn-settings" class="icon-btn gear" title="تنظیمات">⚙</button>
+    </div>
+  </div>
+
+  <!-- ===== روستای بازی‌ها ===== -->
+  <div id="screen-hub" class="screen">
+    <div class="topbar topbar-hub">
+      <button class="icon-btn home" data-nav="screen-menu">🏠</button>
+      <div class="topbar-title">روستای بازی‌ها</div>
+      <button id="btn-album" class="icon-btn album">⭐</button>
+    </div>
+    <div class="hub-scroll">
+      <div id="hub-grid" class="hub-grid"></div>
+      <div class="hub-seasons">
+        <div class="season-chip spring">بهار · نوروز</div>
+        <div class="season-chip summer">تابستان · گندم‌چینی</div>
+        <div class="season-chip autumn">پاییز · انار</div>
+        <div class="season-chip winter">زمستان · شب یلدا</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== صفحه بازی ===== -->
+  <div id="screen-game" class="screen">
+    <div class="topbar">
+      <button id="btn-game-home" class="icon-btn home">🏠</button>
+      <div id="game-title" class="topbar-title"></div>
+      <div id="game-progress" class="dots"></div>
+    </div>
+    <div id="game-area" class="game-area"></div>
+  </div>
+
+  <!-- ===== آلبوم ===== -->
+  <div id="screen-album" class="screen">
+    <div class="topbar topbar-hub">
+      <button class="icon-btn home" data-nav="screen-hub">🏠</button>
+      <div class="topbar-title">آلبوم من</div>
+      <div id="album-stars" class="stars-badge"></div>
+    </div>
+    <div class="hub-scroll">
+      <div id="album-grid" class="album-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== پایان بازی ===== -->
+  <div id="overlay-win" class="overlay hidden">
+    <div class="panel win-panel">
+      <div class="win-face">🎉</div>
+      <div class="win-title">آفرین!</div>
+      <div id="win-stars" class="win-stars"></div>
+      <div class="row gap">
+        <button id="btn-again" class="btn">دوباره</button>
+        <button id="btn-win-home" class="btn btn-primary">بازگشت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== قفل والدین ===== -->
+  <div id="overlay-parent" class="overlay hidden">
+    <div class="panel">
+      <div class="panel-title">برای والدین</div>
+      <div class="parent-hold" id="parent-hold">
+        <svg viewBox="0 0 120 120" class="hold-ring">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg"/>
+        </svg>
+        <div class="hold-gear">⚙</div>
+      </div>
+      <div class="panel-note">دکمه را ۲ ثانیه نگه دارید</div>
+      <button class="btn" id="btn-parent-close">بستن</button>
+    </div>
+  </div>
+
+  <!-- ===== تنظیمات ===== -->
+  <div id="overlay-settings" class="overlay hidden">
+    <div class="panel">
+      <div class="panel-title">تنظیمات</div>
+      <div class="set-row"><span>افکت صوتی</span><button class="toggle" data-set="sfx">✓</button></div>
+      <div class="set-row"><span>گفتار فارسی</span><button class="toggle" data-set="voice">✓</button></div>
+      <div class="set-row"><span>موسیقی</span><button class="toggle" data-set="music">✓</button></div>
+      <div class="set-row"><span>شروع دوباره ستاره‌ها</span><button class="btn btn-small btn-danger" id="btn-reset">پاک کن</button></div>
+      <div class="panel-note">مزرعه شادی · نسخه ۱.۰ · ساخته‌شده برای کودکان ایرانی<br>بدون تبلیغ، بدون اینترنت، بدون جمع‌آوری اطلاعات</div>
+      <button class="btn btn-primary" id="btn-settings-close">بستن</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/games.js"></script>
+<script src="js/g_memory.js"></script>
+<script src="js/g_count.js"></script>
+<script src="js/g_alpha.js"></script>
+<script src="js/g_puzzle.js"></script>
+<script src="js/g_paint.js"></script>
+<script src="js/g_odd.js"></script>
+<script src="js/g_pattern.js"></script>
+<script src="js/g_sound.js"></script>
+<script src="js/g_catch.js"></script>
+<script src="js/g_maze.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
